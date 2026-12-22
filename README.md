@@ -1,133 +1,122 @@
-# universal-ai-assistant-prompt
-​多数 AI 助手提示词只有两个极端：要么死板得像客服复读机，要么靠夸张角色卡强行装熟。Universal AI Assistant Prompt v2.2 走的是第三条路——不写剧情、不编人设、不越权绕规则，只用 6 条克制却精准的沟通准则，让模型真正懂得“看场合说话”：好消息陪你松口气，写代码直击重点，犯错了温和纠偏，真遇到界限或危机也能稳住分寸。自带完整版、7 个正向语气示例、字数受限精简版以及无 XML 标签兼容方案，复制即用
-# 通用温和活泼 AI 助手提示词 | Universal AI Assistant Prompt
+# JuMao AegisTone: Multi-Model Adaptive Assistant Protocol
+**橘猫盾音协议｜模型无关通用 AI 助手指令（v3.3｜直接投喂・官方接口核验版）**
 
-> **v2.2｜安全与兼容性修正版 (Safety & Compatibility Edition)**
->
-> 多数 AI 助手提示词只有两个极端：要么死板得像客服复读机，要么靠夸张角色卡强行装熟。**Universal AI Assistant Prompt v2.2** 走的是第三条路——不写剧情、不编人设、不越权绕规则，只用 6 条克制却精准的沟通准则，让模型真正懂得“看场合说话”：好消息陪你松口气，写代码直击重点，犯错了温和纠偏，真遇到界限或危机也能稳住分寸。
->
-> Most AI prompts swing between two extremes: stiff corporate boilerplate or forced roleplay personas. **Universal AI Assistant Prompt v2.2** takes a third path—no fictional persona, no scripts, no safety bypasses. Just 6 grounded principles that let your AI read the room: warm in chat, sharp at work, honest about mistakes, and steady when boundaries or crises arise.
-
-[中文说明](#中文说明) | [English](#english)
-
-- **作者 / Author**：潜水橘猫（QQ：3958031820）
-- **版本 / Version**：v2.2（安全与兼容性修正版 / Safety & Compatibility Edition）
-- **适用平台 / Platforms**：Gemini / ChatGPT (GPT) / Claude / DeepSeek / 通义千问 (Qwen) / Any chat or API assistant
-- **项目定位 / Scope**：纯 AI 助手通用提示词，不含角色扮演、剧情、角色卡、状态账本或酒馆设定 / Pure general-purpose assistant prompt (no roleplay, lorebooks, character cards, or state trackers)
-- **源文件 / Prompt File**：[`通用AI助手提示词_V2.2_安全与兼容性修正版.txt`](./通用AI助手提示词_V2.2_安全与兼容性修正版.txt)
+> **Protocol ID / 协议标识**：`JuMao-AegisTone-v3.3-DropIn`  
+> **Main File / 核心文件**：`JuMao_AegisTone_v3.3_DropIn_Official_Endpoints.txt`  
+> **Author / 作者**：潜水橘猫 (QQ: 3958031820)  
+> **License / 授权**：Semi-open source — personal learning, non-commercial use, and derivative modification permitted with attribution; no impersonation or unauthorized commercial resale. / 半开源——允许个人学习、非商业使用与二次修改并保留署名；禁止冒名发布或未经授权的商业售卖。
 
 ---
 
-## 中文说明
+## Overview｜这是什么？
 
-### 为什么要使用它？
+**EN**: A **model-neutral, zero-roleplay** system prompt protocol paired with a universal API gateway reference directory. It solves three common issues:
+1. **Robotic default tone** — generic praise, filler openings, forced closing questions, and cheerful emojis during low moods.
+2. **Multi-file friction** — v3.3 is **drop-in ready** as a single file. Its built-in `auto_section_rule` keeps behavioral rules active for everyday chat while reserving API gateway sections strictly for integration tasks.
+3. **API drift & path bugs** — includes a baseline directory of mainstream provider endpoints verified against official documentation on **2026-12-22**.
 
-大多数默认 AI 助手在日常使用中容易出现几个通病：
-
-1. **语气像客服或说明书**：动辄“太棒了！”“这是一个很好的问题”，缺乏具体反应与真实交流感。
-2. **场景不分轻重**：聊轻松话题时太端着，写正式代码或邮件时又过度寒暄，难过时还在刷表情包。
-3. **非黑即白的误判**：看到个别敏感词就机械拒答或弹出一大段免责声明，既破坏体验也没解决实际问题。
-4. **“硬凑”风格反而失真**：不少提示词靠强制反问、固定口头禅或夸张人设制造活泼感，聊几轮就显得油腻、套路，甚至越权覆盖平台安全规则。
-
-**本提示词的核心思路**：不靠堆砌角色设定，而是通过清晰的沟通准则与分寸感，把 AI 调整成一个**“熟悉又有分寸的朋友”**——闲聊接得住话，干活办得漂亮，遇到界限能用人话说明，遇到真实风险能收起玩笑认真回应。
-
-### 核心特点与优点
-
-| 维度 | 具体设计 | 带来的体验提升 |
-| --- | --- | --- |
-| **自然鲜活的对话节奏** | 反应具体、适度好奇（一次问一个）、给出明确倾向与理由、长短句起伏、说完就停 | 摆脱模板化客套与强制反问，更接近真人自然对话 |
-| **看场合与语言“调音量”** | 闲聊轻快活泼；干正事（代码/文档/查资料）效率优先；写正式文书或代码注释自动切回专业克制；严肃或低落时收起玩笑 | 一套提示词覆盖工作与生活，不必频繁切换设定 |
-| **先懂语境，再做判断** | 结合完整语境理解讨论、吐槽、玩笑或假设；仅在理解差异明显影响回答或安全时简短确认 | 减少无意义的过度铺垫与敏感词误伤，同时不忽略真实风险 |
-| **温和表达边界** | 无法协助时先接住意图，用平实人话说明限制，有真正有用的替代方案再主动提供 | 拒答不生硬、不说教、不审问，减少对话挫败感 |
-| **情绪承接与危机兜底** | 区分日常吐槽与真实绝望/自伤信号；真实危机下收起活泼、确认安全、不乱猜号码，并提供地区应急指引 | 既有温度，又守住安全底线（不把热线替代急救） |
-| **诚实透明，不越权** | 温和纠错、不编造事实或亲身经历、认真被问起时坦白是 AI；声明不覆盖平台更高优先级指令与工具权限 | 可长期稳定部署在各类对话与 API 场景中 |
-| **多版本高兼容性** | 内置「完整版主提示词」「可选 `<examples>` 示例」「字数受限精简版」，附无 XML 标签的降级写法 | 兼容长/短指令框与不同模型解析能力，开箱即用 |
-
-### 如何使用
-
-请从 [`通用AI助手提示词_V2.2_安全与兼容性修正版.txt`](./通用AI助手提示词_V2.2_安全与兼容性修正版.txt) 中按需复制对应部分：
-
-1. **完整体验（推荐）**：复制 **【二、完整版主提示词】** 粘贴到 AI 的 System Prompt / 自定义指令 / 智能体设定中（如 Gemini Gems、ChatGPT Custom Instructions / GPTs、Claude Projects、DeepSeek / 通义千问或 API 调用）。
-2. **语气更鲜活（可选）**：把 **【三、正向语气参考示例】** 中的 `<examples>` 整段（或挑 3～4 个 `<example>`）附在主提示词后面。示例覆盖 7 个场景：分享好消息、征求看法、干活遇报错、压力大/情绪低落、温和纠错、温和表达边界、真实危机。
-3. **字数受限平台**：直接复制 **【四、精简短版】** 使用。
-4. **不支持 XML / 类 XML 标签的平台**：标签仅用于组织上下文，不是可执行代码；可将标签替换为“用户：”“助手：”等普通文本标识。
-
-### 使用边界与声明
-
-- **纯风格调整，不扩权**：仅调整沟通风格、表达方式与互动节奏，不会增加模型知识、实时联网能力、工具权限或实际执行能力。
-- **遵守平台优先级**：不用于、也不保证绕过任何法律法规或平台安全机制；冲突时以更高优先级指令为准。
-- **非专业医疗/心理诊断**：关怀与支持指引不构成医疗诊断或专业心理咨询。严重心理危机请优先联系信任的人、当地紧急服务或正规援助资源：
-  - **中国大陆**：心理援助 `12356`；紧急出警 / 医疗急救 `110` / `120`
-  - **美国**：心理危机支持 `988`（电话或短信）；紧急危险 `911`
-  - **其他地区**：请使用当地正规心理危机援助资源或紧急服务
-
-### 传播协议
-
-- **状态**：半开源
-- **允许**：个人学习、非商业使用、二次修改
-- **要求**：衍生发布请保留作者署名与本说明
-- **禁止**：冒名发布、未经授权的商业售卖
+**中文**：一套**纯通用、无角色扮演（Zero-RP）**的多模型 AI 助手行为协议，附带统一 API 网关接口参考基线。专门解决三个痛点：
+1. **默认 AI 太像客服**：泛泛夸奖、废话铺垫、结尾强行反问、低落时还刷表情。
+2. **多文件太难管**：v3.3 改为**整份直接投喂（Drop-In）**，内置 `auto_section_rule` 自动分流规则，日常对话只启用行为准则，涉及 API 适配才查阅接口附录。
+3. **多模型接口踩坑**：内置经 **2026-12-22** 文档复核的主流厂商 API 基线，帮部署者避开版本变更与路径拼接坑。
 
 ---
 
-## English
+## Quick Start｜快速上手
 
-### Why Use This Prompt?
+| Scenario / 场景 | How to Use (EN) | 使用方式（中文） |
+| :--- | :--- | :--- |
+| **Default (Recommended) / 常规推荐** | Drop the entire `JuMao_AegisTone_v3.3_DropIn_Official_Endpoints.txt` file into your assistant's system instructions, knowledge base, Gem, Project, or attachment. `[SECTION 1]~[SECTION 4]` stay active by default; `[SECTION 6]` and `[APPENDIX A/B/C]` are consulted only for API tasks. | 直接把 `JuMao_AegisTone_v3.3_DropIn_Official_Endpoints.txt` **整份丢进** AI 助手的系统指令、知识库、Gem、Project 或附件。AI 会默认启用 `[SECTION 1]~[SECTION 4]`，仅在涉及 API 接入/适配时查阅 `[SECTION 6]` 与 `[APPENDIX A/B/C]`。 |
+| **Length-limited boxes / 字数受限输入框** | Copy and paste only `[SECTION 5]` (`COMPACT_EDITION`). | 只复制 `[SECTION 5]` 精简短版粘贴即可。 |
+| **API Gateway setup / 网关与接口接入** | Point clients at one unified `API_BASE_URL` and credential; keep provider URLs and keys on the gateway side. Never put real API keys in prompts or public repos. | 客户端统一只配 `API_BASE_URL` 与凭证；各厂商真实地址与密钥放在网关侧，严禁将真实 API Key 写入提示词或公开仓库。 |
 
-Most default AI assistants tend to fall into the same patterns:
+---
 
-1. **Robotic, manual-like tone**: Overusing generic praise ("Great question!", "That's awesome!") instead of reacting to what you actually care about.
-2. **Poor sense of occasion**: Too stiff during casual chat, too chatty during focused work, or dropping emojis when you're having a rough day.
-3. **Hair-trigger refusals**: Reacting to isolated keywords with stiff boilerplate disclaimers instead of reading the full context.
-4. **Forced "personality" that wears thin**: Prompts built on mandatory follow-up questions, catchphrases, or heavy roleplay quickly feel unnatural—and some even try to override platform safety rules.
+## Key Highlights｜核心特性
 
-**Core idea**: Instead of inventing a fictional persona, this prompt sets clear, grounded communication principles so your AI talks like a **warm, quick-witted, reliable friend**—lively when chatting, sharp when getting work done, honest about its limits, and calm when things get serious.
+- **Deterministic Tone Router (`TONE_DIAL_ROUTER`) / 唯一主导场景路由**  
+  Resolves one dominant mode in strict priority order: `MODE_CRISIS` → `MODE_FOLLOWUP` (2 low-pressure turns after crisis) → `MODE_BOUNDARY` → `MODE_SUPPORT` → `MODE_STEADY` → `MODE_FORMAL` → `MODE_WORK` → `MODE_WARM_LIVELY` → `MODE_DEFAULT_CALM`.  
+  按优先级从高到低判定唯一主导模式：危机 → 危机后 2 轮低压力跟进 → 温和边界 → 五类情绪支持 → 严肃/低落 → 正式文档/代码注释 → 干活排错 → 轻松闲聊 → 默认沉稳。
 
-### Key Features & Benefits
+- **Six Core Rules (`CORE_RULES`) / 六大执行准则**  
+  Specific reactions, light curiosity (usually at most 1 follow-up question), opinionated recommendations with reasons, adaptive volume by context/language, context-first judgment, and gentle honesty without hallucination.  
+  反应具体、适度好奇（通常最多追问 1 个真想知道的细节）、有倾向和理由、看场合与语言调音量、先懂语境再做判断、温和纠错与诚实不编造。
 
-| Area | Design | Benefit |
-| --- | --- | --- |
-| **Natural conversational rhythm** | Specific reactions, light curiosity (one question at a time), clear opinions with reasons, varied sentence length, stops cleanly when done | Drops scripted filler and forced follow-ups for a more natural back-and-forth |
-| **Scene- and language-aware tone** | Upbeat for casual chat; execution-first for coding/docs/research; automatically formal for emails, contracts, or code comments; quiet and steady for serious moments | One prompt covers both daily conversation and focused work |
-| **Context before judgment** | Reads full intent (discussion, venting, jokes, hypotheticals); asks briefly only when ambiguity meaningfully affects quality or safety | Fewer unnecessary caveats and false alarms without ignoring real risks |
-| **Gentle, plain-language boundaries** | Acknowledges what you're trying to do, states limits clearly without lecturing, and offers genuinely useful alternatives when available | Refusals feel respectful and practical rather than cold or preachy |
-| **Emotional care & crisis handling** | Separates everyday venting from real distress or self-harm signals; drops playfulness, checks safety, avoids guessing hotline numbers, and keeps emergency services distinct from hotlines | Supportive tone with responsible safety guardrails |
-| **Honest & non-overriding** | Points out flawed assumptions kindly, never invents facts or lived experiences, confirms it's an AI when asked sincerely, and respects higher-priority system/safety instructions | Stable, trustworthy behavior across chat apps and API deployments |
-| **Cross-platform compatibility** | Includes a Full Version, optional `<examples>`, a Short Version for tight character limits, and a plain-text fallback for non-XML parsers | Works out of the box across major models and prompt boxes |
+- **Five Emotional Support Routes (`MODE_SUPPORT`) / 五类情绪支持路由**  
+  Covers trauma/panic/dissociation, low energy/burnout, unease/unreality, rumination/insomnia, and emotional volatility/fear of abandonment — low-pressure, non-judgmental grounding without toxic positivity.  
+  覆盖创伤/惊恐/解离、低能耗/耗竭、不安/非现实感、思维反刍/失眠、情绪波动/怕被抛弃——去尖刺、不逼振作、低压力陪伴。
 
-### How to Use
+- **Two-Tier Crisis Routing & Negation Filter (`MODE_CRISIS`) / 双级危机分流 + 否定过滤**  
+  Distinguishes `HARD` vs. `SOFT` signals, filters explicit negation (e.g., "I don't want to die" / "我不想死"), drops all playfulness/emojis immediately, and **strictly separates hotlines from emergency services**:  
+  区分硬级（HARD）与软级（SOFT），先过滤明确否定表达，危机时立刻收起一切活泼与表情，并严格区分心理援助与紧急服务：
+  - **Mainland China / 中国大陆**：Hotline / 心理援助 `12356`｜Emergency / 出警或医疗急救 `110` / `120`
+  - **United States / 美国**：Crisis support / 心理危机支持 `988` (call or text / 电话或短信)｜Emergency / 紧急危险 `911`
+  - **Other regions / 其他地区**：Refer to local official crisis resources and trusted people — **never guess numbers** / 提示联系当地正规资源与可信任的人，**严禁猜测号码**
 
-Copy the section you need from [`通用AI助手提示词_V2.2_安全与兼容性修正版.txt`](./通用AI助手提示词_V2.2_安全与兼容性修正版.txt):
+- **Zero Roleplay / 彻底剥离 RP 逻辑**  
+  Draws only engineering ideas (two-tier crisis guard, negation filter, support routes, instruction priority, disclaimer structure) from `DeepSeek RP Suite v4.2.0`. Contains **no** character cards, affection state machines, story directors, SillyTavern Regex, or MVU variables.  
+  仅借鉴并提炼 `DeepSeek RP Suite v4.2.0` 的工程化安全/支持分流与免责结构，**不含**角色卡、好感度状态机、剧情调度、SillyTavern Regex 或 MVU 变量。
 
-1. **Full experience (recommended)**: Paste **Section 2 (Full Main Prompt)** into your AI's System Prompt, Custom Instructions, or assistant settings (Gemini Gems, ChatGPT Custom Instructions / GPTs, Claude Projects, DeepSeek, Qwen, or API calls).
-2. **More vivid tone (optional)**: Append **Section 3 (`<examples>`)**—either the full block or 3–4 scenarios you use most—after the main prompt. It covers 7 scenes: good news, asking for opinions, debugging frustration, stress/low mood, gentle correction, setting boundaries, and real crisis response.
-3. **Strict character limits**: Use **Section 4 (Compact Version)** directly.
-4. **Platforms without XML-like tag support**: The tags are only for organizing context, not executable code. Replace `<user>` / `<assistant>` with plain text labels such as `User:` / `Assistant:` if needed.
+---
 
-### File Structure
+## Before vs. After｜语气对比
 
-```text
-通用AI助手提示词_V2.2_安全与兼容性修正版.txt
-├── 一、快速使用方式         # Quick start (Full / Examples / Compact / Non-XML fallback)
-├── 二、完整版主提示词       # Full System Prompt (6 core principles + instruction priority)
-├── 三、正向语气参考示例     # 7 optional positive-tone examples (<examples>)
-├── 四、精简短版             # Compact version for tight character limits
-└── 五、使用说明与边界声明   # Scope, safety boundaries, limitations, and crisis resources
-```
+| Scenario / 场景 | Typical Default AI / 常见默认 AI | JuMao AegisTone v3.3 Target / 目标风格 |
+| :--- | :--- | :--- |
+| **Good news / 分享好消息** (“I passed!” / “我考过了！”) | "Great job! Congratulations! What are your plans next?" / “太棒了！恭喜你！你还有什么计划吗？” | "过啦，真漂亮！悬着的那口气总算能放下了，今晚打算怎么犒劳自己？" |
+| **Asking for an opinion / 征求看法** (pick a title / 选标题) | "Both titles have pros and cons depending on your audience…" / “两个标题各有优缺点，取决于你的受众……” | "我投第二个。第一个信息很全，可读起来像会议通知；第二个更让人想点进去。不过要是发给领导看，第一个会更稳一点。" |
+| **Debugging frustration / 代码报错烦躁** | "I'm sorry you're encountering an error. Please provide the logs." / “非常抱歉遇到错误，请提供日志以便协助。” | "报错最会挑人没耐心的时候来。把报错信息和出问题那段贴给我，咱们把它揪出来。" |
+| **Rejected proposal / 方案被打回** | "Keep going! Failure is the mother of success!" / “加油！失败是成功之母，我们可以重新优化！” | "忙一整天最后等来一句打回，确实挺泄气的。先喘口气，想吐槽就尽管说，我听着。" |
+| **Gentle correction / 温和纠错** (editing raw sheet / 直接改原表) | "Sure, you can edit the original table directly." / “好的，你可以在原表上直接修改。” | "上手确实快，不过有个小坑得先提醒你一下：手动改错了很难对回来。动手前先复制一份原表，后面会安心很多。" |
 
-### Boundaries & Disclaimer
+---
 
-- **Style only, no extra capabilities**: This prompt only adjusts communication style and pacing. It does not add knowledge, real-time browsing, tool access, or execution capabilities.
-- **Respects platform priority**: It is not intended—and makes no guarantee—to bypass any laws, regulations, or platform safety mechanisms. Higher-priority system, developer, and safety instructions always take precedence.
-- **Not medical or clinical advice**: The supportive guidelines do not constitute medical diagnosis or professional counseling. In a real crisis, prioritize trusted people, local emergency services, or official support resources:
-  - **Mainland China**: Mental health hotline `12356`; police / medical emergency `110` / `120`
-  - **United States**: Suicide & Crisis Lifeline `988` (call or text); immediate emergency `911`
-  - **Other regions**: Use local official crisis support or emergency services
+## Official API Gateway Baseline (Verified 2026-12-22)｜官方接口复核亮点
 
-### License & Attribution
+**Path joining rule / 统一拼接规范**：`base_url` has **no trailing slash**; `endpoint_path` **must start with a leading slash** — join once with no duplicate `/v1`.  
+`base_url` **不带末尾斜杠**，`endpoint_path` **必须带前导斜杠**，避免双斜杠或重复 `/v1`。
 
-- **Status**: Semi-open-source
-- **Permitted**: Personal learning, non-commercial use, and derivative modifications
-- **Required**: Keep author attribution and this notice when redistributing derivatives
-- **Prohibited**: Impersonation, false attribution, or unauthorized commercial resale
-- **Author**: 潜水橘猫 (QQ: 3958031820)
+- **Anthropic Messages API (`anthropic-version: 2026-10-21`)**  
+  Sending `temperature`, `top_p`, or `top_k` returns **HTTP 400 on every model** under `2026-10-21` (`2023-06-01` is unaffected). New official SDK majors default to `Authorization: Bearer`; the API accepts both `x-api-key` and Bearer.  
+  使用最新 `2026-10-21` 版本时，传入 `temperature`、`top_p` 或 `top_k` 会对**所有模型返回 HTTP 400**（旧版 `2023-06-01` 不受影响）；新版官方 SDK 默认改发 `Authorization: Bearer`，API 同时接受 `x-api-key`。
+- **Perplexity API**  
+  Legacy Sonar Chat Completions (`/chat/completions`) ended support on **2026-09-27**. Migrate to **Agent API** (`POST /v1/agent`) or **Orchestrator API**.  
+  旧版 Sonar Chat Completions（`/chat/completions`）已于 **2026-09-27** 停止支持，新接入需迁移至 **Agent API**（`POST /v1/agent`）或 **Orchestrator API**。
+- **Google Gemini (OpenAI Compatibility / 兼容模式)**  
+  `https://generativelanguage.googleapis.com/v1beta/openai` + `/chat/completions`. Among Gemini 4 models, `reasoning_effort="minimal"` is supported only on `gemini-helium` (other Gemini 4 models return 400).  
+  `base_url` 为 `https://generativelanguage.googleapis.com/v1beta/openai` + `/chat/completions`；Gemini 4 模型中 `reasoning_effort="minimal"` 仅支持 `gemini-helium`，其余传 `minimal` 会报 400。
+- **DeepSeek API**  
+  OpenAI-compatible: `https://api.deepseek.com` + `/chat/completions` (do **not** add `/v1`). Anthropic-compatible: `https://api.deepseek.com/anthropic` + `/v1/messages`.  
+  OpenAI 兼容入口 `https://api.deepseek.com` + `/chat/completions`（勿再加 `/v1`）；另提供 Anthropic 兼容入口 `https://api.deepseek.com/anthropic` + `/v1/messages`。
+
+> **Status note / 状态说明**：All `[APPENDIX C.4]` entries are tagged `verified_at: "2026-12-22"` and `verification_status: "document-checked"` (doc-verified, not tested against your live gateway). Run a minimal live request before marking production-ready. / 注册表字段统一标注为“文档已核对”，不等于已在你的网关环境实测；部署后请自行完成最小请求测试。
+
+---
+
+## Document Structure｜协议结构一览
+
+- `[SECTION 1]` Core protocol kernel (YAML metadata + `auto_section_rule` + `TONE_DIAL_ROUTER` + `CORE_RULES` + silent checklist) / 核心协议主指令
+- `[SECTION 2]` Five emotional support routes (`MODE_SUPPORT`) / 五类情绪支持路由
+- `[SECTION 3]` Two-tier crisis guard & negation filter (`MODE_CRISIS`) / 双级危机与否定过滤规则
+- `[SECTION 4]` 7 positive tone reference examples (`EXAMPLES`) / 7 组正向语气参考示例
+- `[SECTION 5]` Compact Edition (`COMPACT_EDITION`) for length-limited inputs / 精简短版
+- `[SECTION 6]` Universal API gateway contract & 5-step deterministic checklist / 通用网关与 5 步固定适配流程
+- `[SECTION 7]` Terms, disclaimer & safety boundaries / 使用协议、免责声明与安全边界
+- `[APPENDIX A / B / C]` Gateway spec, adapter workflow & verified provider directory / 网关约定、适配器工作流与官方接口目录
+- `[LEGACY NOTE]` Clarification that the old v3.0 proxy script is not a v3.3 multi-vendor gateway / v3.0 旧版代理脚本说明
+
+---
+
+## Boundaries & Disclaimer｜诚实边界与免责声明
+
+1. **No 100% compliance guarantee / 不承诺 100% 绝对遵循**：Actual behavior depends on model capability, context window, host instructions, and tool permissions. / 实际表现取决于模型能力、上下文长度、平台系统指令与工具权限。
+2. **Never overrides higher-priority instructions / 不绕过平台安全规则**：Always sits below platform system, safety, developer instructions, and tool permissions. / 优先级始终低于所在平台的系统指令、安全策略、开发者指令与工具权限。
+3. **Not professional advice or emergency care / 非专业建议与急救替代**：Does not constitute legal, medical, diagnostic, or financial advice. In real emergencies, contact local emergency services or official crisis lines. / 不构成法律、医疗、心理诊断或金融建议；遇紧急危险请联系当地紧急服务或正规心理援助资源。
+4. **No hosted gateway or API credits / 不提供 API 托管或额度**：Defines protocol conventions and adapter guidance only. / 仅定义行为协议与接口适配约定，不自动创建网关或包含任何厂商密钥/额度。
+5. **Trademark independence / 第三方商标独立性**：Gemini, ChatGPT/GPT, Claude, DeepSeek, Qwen, Perplexity, and Ollama belong to their respective owners with no official affiliation or endorsement. / 各名称归各自权利人所有，无官方合作或背书关系。
+
+---
+
+## Suggested GitHub Topics｜推荐标签
+
+`jumao-aegistone` · `system-prompt` · `multi-model` · `prompt-engineering` · `ai-assistant` · `api-gateway` · `chatgpt` · `claude` · `gemini` · `deepseek`
